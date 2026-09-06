@@ -7,7 +7,7 @@
 不依赖任何第三方库。
 
 用法:  python dupchecker_gui.py
-打包:  pyinstaller --onefile --windowed --name 重复文件检查器 dupchecker_gui.py
+打包:  pyinstaller --distpath dist_gui --workpath build_gui --noconfirm 重复文件检查器.spec
 """
 
 import os
@@ -29,14 +29,18 @@ APP_TITLE = "重复文件检查器"
 CHECKED = "\u2611"      # ☑
 UNCHECKED = "\u2610"    # ☐
 
-# 配色（浅色，贴近 Windows 11 观感）
-C_BG = "#f5f6f8"
-C_CARD = "#ffffff"
-C_BORDER = "#e2e5ea"
-C_TEXT = "#1f2328"
-C_MUTED = "#6b7280"
-C_ACCENT = "#2563eb"
-C_DANGER = "#dc2626"
+# 配色（Windows 11 Fluent 浅色）
+C_BG = "#f3f3f3"          # 窗口背景（Win11 窗体灰）
+C_CARD = "#ffffff"        # 卡片 / 输入框背景
+C_BORDER = "#e1e1e1"      # 卡片与控件描边
+C_BTN_BORDER = "#d1d1d1"  # 按钮描边
+C_TEXT = "#1b1b1b"        # 正文
+C_MUTED = "#616161"       # 次要文字
+C_ACCENT = "#0067c0"      # Win11 强调蓝
+C_ACCENT_H = "#1975c5"    # 强调色悬停
+C_ACCENT_P = "#005ba1"    # 强调色按下
+C_SELECT = "#cfe4f7"      # 列表选中（Win11 浅蓝）
+C_DANGER = "#c42b1c"      # Win11 警示红
 C_HASH = "#0f766e"
 C_NAME = "#b45309"
 
@@ -71,6 +75,18 @@ def set_app_user_model_id():
         pass
 
 
+def enable_rounded_corners(win):
+    """Win11 圆角窗口（DWMWCA_WINDOW_CORNER_PREFERENCE，老系统自动忽略）。"""
+    try:
+        import ctypes
+        hwnd = ctypes.windll.user32.GetParent(win.winfo_id())
+        pref = ctypes.c_int(2)      # DWMWCP_ROUND
+        ctypes.windll.dwmapi.DwmSetWindowAttribute(
+            ctypes.c_void_p(hwnd), 33, ctypes.byref(pref), ctypes.sizeof(pref))
+    except Exception:
+        pass
+
+
 def reveal_in_explorer(path):
     """在资源管理器中定位文件。"""
     try:
@@ -86,8 +102,15 @@ class DupCheckerApp(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title(APP_TITLE)
-        self.geometry("1000x680")
-        self.minsize(860, 560)
+        # 高 DPI 下字体等比变大，窗口尺寸/控件像素参数也要跟着缩放，
+        # 否则默认窗口装不下内容（底部按钮被截断）
+        try:
+            self._ui_scale = max(1.0, self.winfo_fpixels("1i") / 96.0)
+        except Exception:
+            self._ui_scale = 1.0
+        s = self._ui_scale
+        self.geometry(self._default_geometry())
+        self.minsize(int(880 * s), int(600 * s))
         self.configure(bg=C_BG)
 
         self.scan_thread = None
@@ -105,6 +128,14 @@ class DupCheckerApp(tk.Tk):
         self._bind_events()
         self.after(80, self._pump_queue)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
+
+    def _default_geometry(self):
+        """默认窗口尺寸：基准 1060x760 按 DPI 缩放，且不超过屏幕的 92%/88%。"""
+        s = self._ui_scale
+        sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
+        w = min(int(1060 * s), int(sw * 0.92))
+        h = min(int(760 * s), int(sh * 0.88))
+        return "%dx%d" % (w, h)
 
     def _set_window_icon(self):
         """
@@ -168,49 +199,155 @@ class DupCheckerApp(tk.Tk):
     # ------------------------------------------------------------------ 样式
     def _build_style(self):
         st = ttk.Style(self)
-        for theme in ("vista", "winnative", "clam"):
-            if theme in st.theme_names():
-                st.theme_use(theme)
-                break
+        # clam 允许完整自定义配色，用来模拟 Win11 Fluent 观感
+        # （vista 主题控件是系统绘制，改不了强调色/选中色/聚焦框）
+        st.theme_use("clam")
+        s = self._ui_scale
+        px = lambda v: int(v * s)      # 像素参数随 DPI 缩放
         base = ("Microsoft YaHei UI", 10)
+        small = ("Microsoft YaHei UI", 9)
         self.option_add("*Font", base)
-        st.configure(".", background=C_BG, foreground=C_TEXT, font=base)
-        st.configure("Card.TFrame", background=C_CARD, relief="flat")
+
+        st.configure(".", background=C_BG, foreground=C_TEXT, font=base,
+                     bordercolor=C_BORDER, lightcolor=C_BG, darkcolor=C_BG,
+                     troughcolor="#e9e9e9", selectbackground=C_SELECT,
+                     selectforeground=C_TEXT, insertcolor=C_TEXT)
         st.configure("TFrame", background=C_BG)
         st.configure("TLabel", background=C_BG, foreground=C_TEXT)
-        st.configure("Card.TLabel", background=C_CARD, foreground=C_TEXT)
         st.configure("Muted.TLabel", background=C_BG, foreground=C_MUTED,
-                     font=("Microsoft YaHei UI", 9))
-        st.configure("CardMuted.TLabel", background=C_CARD, foreground=C_MUTED,
-                     font=("Microsoft YaHei UI", 9))
+                     font=small)
         st.configure("Title.TLabel", background=C_BG, foreground=C_TEXT,
-                     font=("Microsoft YaHei UI", 15, "bold"))
-        st.configure("TCheckbutton", background=C_CARD)
-        st.configure("Bg.TCheckbutton", background=C_BG)
-        st.configure("TScale", background=C_BG)
-        st.configure("Treeview", rowheight=26, fieldbackground=C_CARD,
-                     background=C_CARD, borderwidth=0,
-                     font=("Microsoft YaHei UI", 9))
-        st.configure("Treeview.Heading", font=("Microsoft YaHei UI", 9, "bold"))
-        st.map("Treeview", background=[("selected", "#dbeafe")],
+                     font=("Microsoft YaHei UI", 18, "bold"))
+
+        # 按钮：浅灰底 + 1px 描边（白卡片上靠底色区分轮廓）；主操作用强调色
+        st.configure("TButton", background="#ececec", foreground=C_TEXT,
+                     bordercolor="#b9b9b9", lightcolor="#ececec",
+                     darkcolor="#ececec", borderwidth=1, relief="flat",
+                     padding=(px(12), px(4)))
+        st.map("TButton",
+               background=[("disabled", "#f5f5f5"), ("pressed", "#d8d8d8"),
+                           ("active", "#e2e2e2")],
+               bordercolor=[("disabled", "#e3e3e3"), ("pressed", "#8a8a8a"),
+                            ("active", "#8a8a8a")],
+               foreground=[("disabled", "#9a9a9a")])
+        st.configure("Accent.TButton", background=C_ACCENT, foreground="#ffffff",
+                     bordercolor=C_ACCENT, lightcolor=C_ACCENT,
+                     darkcolor=C_ACCENT, borderwidth=1, relief="flat",
+                     padding=(px(14), px(4)),
+                     font=("Microsoft YaHei UI", 10, "bold"))
+        st.map("Accent.TButton",
+               background=[("disabled", "#9ab3cb"), ("pressed", C_ACCENT_P),
+                           ("active", C_ACCENT_H)],
+               bordercolor=[("disabled", "#9ab3cb"), ("pressed", C_ACCENT_P),
+                            ("active", C_ACCENT_H)],
+               foreground=[("disabled", "#eaf1f7")])
+
+        # 复选框：白底描边，选中 = 强调蓝底 + 白色对勾（Win11 风格）
+        # indicatorsize 加大到 17，选项行更醒目
+        st.configure("TCheckbutton", background=C_CARD, foreground=C_TEXT,
+                     indicatorbackground="#ffffff", indicatorforeground="#ffffff",
+                     indicatorsize=px(17),
+                     upperbordercolor=C_BTN_BORDER, lowerbordercolor=C_BTN_BORDER,
+                     focuscolor=C_CARD, padding=(px(4), px(3)))
+        st.map("TCheckbutton",
+               background=[("active", C_CARD)],
+               indicatorbackground=[("selected", C_ACCENT), ("pressed", "#ececec"),
+                                    ("active", "#f5f5f5")],
+               indicatorforeground=[("selected", "#ffffff")],
+               foreground=[("disabled", "#9a9a9a")])
+        st.configure("Danger.TCheckbutton", background=C_BG, foreground=C_DANGER)
+        st.map("Danger.TCheckbutton",
+               background=[("active", C_BG)],
+               foreground=[("disabled", "#d8a49f")])
+
+        # 输入框：聚焦时描边变强调蓝（Win11 交互）
+        st.configure("TEntry", fieldbackground=C_CARD, background=C_CARD,
+                     foreground=C_TEXT, bordercolor=C_BTN_BORDER,
+                     lightcolor=C_BTN_BORDER, darkcolor=C_BTN_BORDER,
+                     borderwidth=1, padding=(px(6), px(4)))
+        st.map("TEntry",
+               bordercolor=[("focus", C_ACCENT)],
+               lightcolor=[("focus", C_ACCENT)],
+               darkcolor=[("focus", C_ACCENT)],
+               fieldbackground=[("disabled", "#f5f5f5")],
+               foreground=[("disabled", "#9a9a9a")])
+
+        # 进度条：Win11 细条样式
+        st.configure("Horizontal.TProgressbar", background=C_ACCENT,
+                     troughcolor="#e9e9e9", bordercolor=C_BG,
+                     lightcolor=C_ACCENT, darkcolor=C_ACCENT,
+                     borderwidth=0, thickness=px(5))
+
+        # 滑杆：加深轨道、加大滑块，让"名称相似度"更醒目
+        st.configure("Horizontal.TScale", background=C_CARD,
+                     troughcolor="#c9c9c9", bordercolor="#bdbdbd",
+                     lightcolor="#ffffff", darkcolor="#ffffff",
+                     borderwidth=1, sliderlength=px(22), gripcount=0)
+        st.map("Horizontal.TScale",
+               background=[("active", "#f0f0f0"), ("disabled", "#f5f5f5")])
+
+        # 相似度百分比数值：强调蓝 + 加粗
+        st.configure("ThrValue.TLabel", background=C_CARD, foreground=C_ACCENT,
+                     font=("Microsoft YaHei UI", 10, "bold"))
+
+        # 滚动条：浅色扁平窄条
+        st.configure("TScrollbar", background="#fafafa", troughcolor="#fafafa",
+                     bordercolor="#fafafa", arrowcolor="#7a7a7a",
+                     lightcolor="#fafafa", darkcolor="#fafafa",
+                     relief="flat", arrowsize=px(11), width=px(11), gripcount=0)
+        st.map("TScrollbar",
+               background=[("active", "#e9e9e9"), ("pressed", "#d6d6d6")],
+               arrowcolor=[("disabled", "#c5c5c5")])
+
+        # 结果树：白底 28px 行高、浅蓝选中、灰色平头列表头
+        st.configure("Treeview", rowheight=px(28), fieldbackground=C_CARD,
+                     background=C_CARD, borderwidth=0, relief="flat",
+                     font=small)
+        st.configure("Treeview.Heading", background="#f9f9f9",
+                     foreground=C_MUTED, relief="flat", borderwidth=0,
+                     padding=(px(8), px(6)), font=small)
+        st.map("Treeview.Heading", background=[("active", "#f0f0f0")])
+        st.map("Treeview", background=[("selected", C_SELECT)],
                foreground=[("selected", C_TEXT)])
-        st.configure("Accent.TButton", font=("Microsoft YaHei UI", 10, "bold"))
+
+    def _load_header_icon(self):
+        """加载应用图标到标题区（PhotoImage 不支持任意缩放，用整数倍抽样缩小）。"""
+        try:
+            img = tk.PhotoImage(file=resource_path("appicon_master.png"))
+            f = max(1, img.width() // 32)
+            if f > 1:
+                img = img.subsample(f, f)
+            return img
+        except Exception:
+            return None
 
     # --------------------------------------------------------------- 界面搭建
     def _build_ui(self):
         pad = dict(padx=16)
 
-        # ---------- 标题 ----------
+        # ---------- 标题（图标 + 大标题 + 副标题，Win11 设置页风格） ----------
         head = ttk.Frame(self)
-        head.pack(fill="x", pady=(14, 6), **pad)
-        ttk.Label(head, text=APP_TITLE, style="Title.TLabel").pack(side="left")
-        ttk.Label(head, text="按内容哈希或文件名相似度找出重复文件",
-                  style="Muted.TLabel").pack(side="left", padx=(10, 0), pady=(6, 0))
+        head.pack(fill="x", pady=(16, 10), **pad)
+        self._header_icon = self._load_header_icon()
+        if self._header_icon:
+            ttk.Label(head, image=self._header_icon, style="TLabel"
+                      ).pack(side="left", padx=(0, 12))
+        ttl_box = ttk.Frame(head)
+        ttl_box.pack(side="left")
+        ttk.Label(ttl_box, text=APP_TITLE, style="Title.TLabel").pack(anchor="w")
+        ttk.Label(ttl_box, text="按内容哈希或文件名相似度找出重复文件",
+                  style="Muted.TLabel").pack(anchor="w")
 
-        # ---------- 路径选择 ----------
-        row = ttk.Frame(self)
-        row.pack(fill="x", pady=(6, 8), **pad)
-        ttk.Label(row, text="文件夹").pack(side="left")
+        # ---------- 扫描设置（白底卡片，1px 描边） ----------
+        card = tk.Frame(self, bg=C_CARD, highlightbackground=C_BORDER,
+                        highlightthickness=1)
+        card.pack(fill="x", pady=(0, 10), **pad)
+        inner = tk.Frame(card, bg=C_CARD)
+        inner.pack(fill="x", padx=12, pady=10)
+
+        row = tk.Frame(inner, bg=C_CARD)
+        row.pack(fill="x")
+        ttk.Label(row, text="文件夹", style="Card.TLabel").pack(side="left")
         self.var_folder = tk.StringVar()
         self.ent_folder = ttk.Entry(row, textvariable=self.var_folder)
         self.ent_folder.pack(side="left", fill="x", expand=True, padx=(8, 8))
@@ -222,26 +359,28 @@ class DupCheckerApp(tk.Tk):
         self.btn_scan.pack(side="left", padx=(8, 0))
 
         # ---------- 选项 ----------
-        opt = ttk.Frame(self)
-        opt.pack(fill="x", pady=(0, 10), **pad)
+        opt = tk.Frame(inner, bg=C_CARD)
+        opt.pack(fill="x", pady=(10, 0))
         self.var_recursive = tk.BooleanVar(value=False)
         self.var_hash = tk.BooleanVar(value=True)
         self.var_name = tk.BooleanVar(value=True)
-        ttk.Checkbutton(opt, text="包含子文件夹", variable=self.var_recursive,
-                        style="Bg.TCheckbutton").pack(side="left")
-        ttk.Checkbutton(opt, text="按内容判重", variable=self.var_hash,
-                        style="Bg.TCheckbutton").pack(side="left", padx=(16, 0))
+        ttk.Checkbutton(opt, text="包含子文件夹", variable=self.var_recursive
+                        ).pack(side="left")
+        ttk.Checkbutton(opt, text="按内容判重", variable=self.var_hash
+                        ).pack(side="left", padx=(22, 0))
         ttk.Checkbutton(opt, text="按文件名判重", variable=self.var_name,
-                        command=self._sync_threshold_state,
-                        style="Bg.TCheckbutton").pack(side="left", padx=(16, 0))
+                        command=self._sync_threshold_state
+                        ).pack(side="left", padx=(22, 0))
 
-        ttk.Label(opt, text="名称相似度").pack(side="left", padx=(24, 6))
+        ttk.Label(opt, text="名称相似度", style="Card.TLabel"
+                  ).pack(side="left", padx=(26, 8))
         self.var_thr = tk.IntVar(value=80)
         self.scale_thr = ttk.Scale(opt, from_=50, to=95, orient="horizontal",
-                                   length=130, command=self._on_thr_move)
+                                   length=140, command=self._on_thr_move)
         self.scale_thr.pack(side="left")
-        self.lbl_thr = ttk.Label(opt, text="80%", width=5)
-        self.lbl_thr.pack(side="left", padx=(6, 0))
+        self.lbl_thr = ttk.Label(opt, text="80%", width=5,
+                                 style="ThrValue.TLabel")
+        self.lbl_thr.pack(side="left", padx=(8, 0))
         # 必须等 lbl_thr 建好再 set，否则 command 回调会引用到尚未创建的控件
         self.scale_thr.set(80)
 
@@ -305,6 +444,8 @@ class DupCheckerApp(tk.Tk):
                    command=self.select_suggested).pack(side="left")
         ttk.Button(left, text="清空勾选", width=10,
                    command=self.clear_selection).pack(side="left", padx=(8, 0))
+        ttk.Button(left, text="反选", width=8,
+                   command=self.invert_selection).pack(side="left", padx=(8, 0))
         ttk.Button(left, text="展开全部", width=10,
                    command=lambda: self._expand_all(True)).pack(side="left", padx=(8, 0))
         ttk.Button(left, text="折叠全部", width=10,
@@ -314,7 +455,7 @@ class DupCheckerApp(tk.Tk):
         right.pack(side="right")
         self.var_perm = tk.BooleanVar(value=False)
         ttk.Checkbutton(right, text="永久删除", variable=self.var_perm,
-                        style="Bg.TCheckbutton").pack(side="left", padx=(0, 14))
+                        style="Danger.TCheckbutton").pack(side="left", padx=(0, 14))
         self.btn_skip = ttk.Button(right, text="跳过", width=8,
                                    command=self.on_skip)
         self.btn_skip.pack(side="left")
@@ -510,12 +651,8 @@ class DupCheckerApp(tk.Tk):
 
     # -------------------------------------------------------------- 结果渲染
     def _clear_results(self):
-        self.tree.delete(*self.tree.get_children())
         self.groups = []
-        self.checked.clear()
-        self.item_path.clear()
-        self.group_items = []
-        self._update_summary()
+        self._render_groups()
 
     def _render_groups(self):
         self.tree.delete(*self.tree.get_children())
@@ -556,13 +693,14 @@ class DupCheckerApp(tk.Tk):
             self.tree.item(iid, text="%s %s" % (mark, body.lstrip()))
         self._update_summary()
 
+    def _checked_size(self):
+        """当前勾选文件的总字节数。"""
+        return sum(f["size"] for g in self.groups for f in g["files"]
+                   if f["path"] in self.checked)
+
     def _update_summary(self):
         n = len(self.checked)
-        size = 0
-        for g in self.groups:
-            for f in g["files"]:
-                if f["path"] in self.checked:
-                    size += f["size"]
+        size = self._checked_size()
         if n:
             self.lbl_summary.configure(
                 text="已勾选 %d 个文件，删除后可释放约 %s。点「删除选中」执行，或点「跳过」全部保留。"
@@ -577,17 +715,13 @@ class DupCheckerApp(tk.Tk):
         if not iid:
             return
         if iid in self.item_path:
-            # 点在名称列才切换勾选，避免误触
+            # 点在名称列才切换勾选，避免误触；组节点行走 Treeview 默认展开/折叠
             if self.tree.identify_column(event.x) == "#0":
                 self._toggle(iid)
                 return "break"
-        elif iid in self.group_items:
-            if self.tree.identify_column(event.x) == "#0":
-                region = self.tree.identify_region(event.x, event.y)
-                if region == "tree":     # 点在展开箭头上，交给默认行为
-                    return
 
-    def _toggle(self, iid):
+    def _flip(self, iid):
+        """翻转单个文件行的勾选状态（不刷新显示）。"""
         p = self.item_path.get(iid)
         if not p:
             return
@@ -595,16 +729,14 @@ class DupCheckerApp(tk.Tk):
             self.checked.discard(p)
         else:
             self.checked.add(p)
+
+    def _toggle(self, iid):
+        self._flip(iid)
         self._refresh_marks()
 
     def _on_space(self, event):
         for iid in self.tree.selection():
-            if iid in self.item_path:
-                p = self.item_path[iid]
-                if p in self.checked:
-                    self.checked.discard(p)
-                else:
-                    self.checked.add(p)
+            self._flip(iid)
         self._refresh_marks()
         return "break"
 
@@ -638,8 +770,8 @@ class DupCheckerApp(tk.Tk):
 
     def _ctx_toggle(self):
         for iid in self.tree.selection():
-            if iid in self.item_path:
-                self._toggle(iid)
+            self._flip(iid)
+        self._refresh_marks()
 
     def _expand_all(self, opened):
         for gid in self.group_items:
@@ -658,6 +790,16 @@ class DupCheckerApp(tk.Tk):
         self.checked.clear()
         self._refresh_marks()
         self._set_status("已清空勾选，不会删除任何文件。")
+
+    def invert_selection(self):
+        """反选：把当前未勾选的文件全部勾选，已勾选的全部取消。"""
+        if not self.item_path:
+            self._set_status("还没有扫描结果，无法反选。")
+            return
+        all_paths = set(self.item_path.values())
+        self.checked = all_paths - self.checked
+        self._refresh_marks()
+        self._set_status("已反选：勾选状态已翻转。")
 
     # -------------------------------------------------------------- 删除/跳过
     def on_skip(self):
@@ -681,11 +823,7 @@ class DupCheckerApp(tk.Tk):
             if all(p in self.checked for p in all_paths):
                 risky.append(gi)
 
-        total_size = 0
-        for g in self.groups:
-            for f in g["files"]:
-                if f["path"] in self.checked:
-                    total_size += f["size"]
+        total_size = self._checked_size()
 
         perm = self.var_perm.get()
         head = "永久删除" if perm else "移入回收站"
@@ -724,7 +862,15 @@ class DupCheckerApp(tk.Tk):
 
         self._set_status("正在删除…")
         self.update_idletasks()
-        res = delete_files(paths, to_trash=not perm)
+
+        def _del_progress(done, total, cur):
+            if done % 5 == 0 or done == total:
+                self.lbl_progress.configure(text="删除中：%d / %d" % (done, total))
+                self._set_status("正在删除 %d / %d · %s"
+                                 % (done, total, os.path.basename(cur)))
+                self.update_idletasks()
+
+        res = delete_files(paths, to_trash=not perm, progress=_del_progress)
         ok_n, fail = len(res["deleted"]), res["failed"]
 
         # 从结果里移除已删掉的文件
@@ -767,6 +913,7 @@ def main():
     x = (app.winfo_screenwidth() - w) // 2
     y = (app.winfo_screenheight() - h) // 3
     app.geometry("+%d+%d" % (max(x, 0), max(y, 0)))
+    enable_rounded_corners(app)     # Win11 圆角窗口
     app.mainloop()
 
 

@@ -5,7 +5,7 @@ a = Analysis(
     ['dupchecker_gui.py'],
     pathex=[],
     binaries=[],
-    datas=[('appicon.ico', '.')],
+    datas=[('appicon.ico', '.'), ('appicon_master.png', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

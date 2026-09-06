@@ -122,7 +122,7 @@ def _cluster_by_name(records, threshold):
                 la, lb = len(a), len(b)
                 if 2.0 * min(la, lb) / (la + lb) < threshold:
                     continue
-                if difflib.SequenceMatcher(None, a, b).ratio() >= threshold:
+                if difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= threshold:
                     union(idxs[i], idxs[j])
 
     clusters = {}
@@ -146,7 +146,7 @@ def scan_folder(folder, recursive=False, check_hash=True, check_name=True,
         progress   : 回调 progress(stage, done, total, current_path)
         cancel     : 可调用对象，返回 True 表示请求取消
 
-    返回: {"groups": [...], "total_files": n, "scanned": n}
+    返回: {"groups": [...], "total_files": n}
         每个 group: {"reason": "hash"/"name", "detail": str, "files": [rec...]}
         每个 rec  : {"path","name","size","mtime","hash","norm"}
     """
@@ -208,7 +208,9 @@ def scan_folder(folder, recursive=False, check_hash=True, check_name=True,
         by_size = {}
         for r in records:
             by_size.setdefault(r["size"], []).append(r)
-        candidates = [r for rs in by_size.values() if len(rs) > 1 for r in rs]
+        # 0 字节文件全部"内容相同"但删了不省空间，只会产生噪音分组，跳过
+        candidates = [r for rs in by_size.values()
+                      if len(rs) > 1 and rs[0]["size"] > 0 for r in rs]
 
         need = len(candidates)
         _tick("hash", 0, need, "")
@@ -261,7 +263,7 @@ def scan_folder(folder, recursive=False, check_hash=True, check_name=True,
     # 哈希组排在前面（更可靠），组内按可释放空间降序
     groups.sort(key=lambda g: (0 if g["reason"] == "hash" else 1, -g.get("waste", 0)))
     _tick("done", total, total, "")
-    return {"groups": groups, "total_files": total, "scanned": total}
+    return {"groups": groups, "total_files": total}
 
 
 # ----------------------------------------------------------------------------
