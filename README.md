@@ -22,7 +22,7 @@
 
 ### 方式一：直接下载 exe
 
-到 [Releases](https://github.com/ziyang89/dupchecker/releases) 下载 `重复文件检查器.exe`，双击即可运行。
+到 [Releases](https://github.com/ziyang89/dupchecker/releases/latest) 下载 `DupChecker.exe`，双击即可运行。
 
 > 单文件、无需安装。首次启动因自解压会稍慢几秒。
 
@@ -60,7 +60,7 @@ python dupchecker_gui.py
 - **跳过隐藏和系统文件**：默认开启，`desktop.ini`、`Thumbs.db` 这类不参与比对。
 - **主题**：跟随系统 / 浅色 / 深色。
 
-设置保存在 `%LOCALAPPDATA%\DupChecker\settings.json`。程序出错时的详细信息写在同目录的 `error.log`。
+设置保存在 `%LOCALAPPDATA%\DupChecker\settings.json`。程序出错时的详细信息写在同一个目录的 `%LOCALAPPDATA%\DupChecker\error.log`。
 
 ## 和旧版本不一样的地方
 
@@ -97,6 +97,7 @@ python -m unittest test_dupcore
 | --- | --- |
 | `dupchecker_gui.py` | 程序入口 |
 | `dupcore.py` | 核心逻辑（扫描 / 判重 / 删除），不依赖界面，可以单独使用 |
+| `dupui/__init__.py` | `dupui` 包的初始化文件 |
 | `dupui/app.py` | 主窗口：布局、扫描和删除的流程、与用户的交互 |
 | `dupui/theme.py` | 配色（浅色 / 深色）、字体和 ttk 样式 |
 | `dupui/art.py` | 用代码画出界面用的小图（勾选框、开关、圆角等），输出 PNG |
