@@ -2,6 +2,12 @@
 
 一个**纯本地、零依赖**的 Windows 重复文件查找工具。双击即用，不需要安装 Python，也不需要联网。
 
+[![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-lightgrey.svg?logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![Release](https://img.shields.io/github/v/release/ziyang89/dupchecker.svg)](https://github.com/ziyang89/dupchecker/releases)
+[![Stars](https://img.shields.io/github/stars/ziyang89/dupchecker.svg)](https://github.com/ziyang89/dupchecker/stargazers)
+[![Forks](https://img.shields.io/github/forks/ziyang89/dupchecker.svg)](https://github.com/ziyang89/dupchecker/forks)
+[![Language](https://img.shields.io/badge/language-Python-blue.svg)](https://github.com/ziyang89/dupchecker)
+
 ![浅色主题](screenshot-light.png)
 
 ## 功能
