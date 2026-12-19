@@ -112,12 +112,13 @@ python -m unittest test_dupcore
 
 ## 许可证
 
-本项目采用 **CC BY-NC-SA 4.0**（署名 - 非商业性使用 - 相同方式共享 4.0 国际许可协议）。
+本项目采用 **CC BY-SA 4.0**（署名 - 相同方式共享 4.0 国际许可协议）。
 
 使用本项目的任何人都必须：
 
 - **署名**：注明原作者 ziyang89，并附上许可协议链接；
-- **非商业**：不得用于商业目的（包括直接售卖、捆绑收费、商用服务内嵌等）；
-- **相同方式共享**：修改后的衍生作品必须以相同的 CC BY-NC-SA 4.0 协议发布。
+- **相同方式共享**：修改后的衍生作品必须以相同的 CC BY-SA 4.0 协议发布。
 
-完整协议文本见 [LICENSE](LICENSE) 文件：[https://creativecommons.org/licenses/by-nc-sa/4.0/](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+本项目**允许商业使用**（包括商业产品内嵌、售卖分发等），但须遵守上述署名与相同方式共享条件。
+
+完整协议文本见 [LICENSE](LICENSE) 文件：[https://creativecommons.org/licenses/by-sa/4.0/](https://creativecommons.org/licenses/by-sa/4.0/)
