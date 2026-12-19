@@ -1,21 +1,338 @@
-MIT License
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
 
-Copyright (c) 2026 ziyang89
+You are licensed to use, reproduce, and distribute this work under the terms of the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+A human-readable summary of the license is available at:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The full legal text follows:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+=======================================================================
+
+Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding the information provided, and disclaims all
+liability for damages resulting from its use. Licensees may not apply
+any legal terms or technological measures to the Work that restrict
+third parties from doing anything the license permits.
+
+Attribution-NonCommercial-ShareAlike 4.0 International Public License
+
+Under the following terms and conditions, the Licensor grants you the
+rights contained below in consideration of your acceptance of such
+terms and conditions.
+
+Section 1 -- Definitions.
+
+  a. Adapted Material means material subject to Copyright and Related
+  Rights that derives from or is adapted from the Licensed Work
+  and in which the Licensed Work is translated, altered,
+  arranged, transformed, or otherwise modified in a manner requiring
+  permission under the Copyright and Related Rights held by the
+  Licensor. For example, a translation, adaptation, derivative work,
+  arrangement of music, or other alteration of a literary or artistic
+  work, and phonogram or performance included in a sound recording
+  embodying an Adapted Material, is Adapted Material.
+
+  b. Adapter's License means the license that applies to Adapter's
+  Copyright and Related Rights in the contributions that Adapter
+  has made available under this Public License.
+
+  c. BY-SA Compatible License means a license listed at
+  creativecommons.org/compatiblelicenses, approved by Creative
+  Commons as essentially the equivalent of this Public License.
+
+  d. Copyright and Related Rights means copyright and/or similar
+  rights closely related to copyright including, without limitation,
+  performance, broadcast, sound recording, and Sui Generis Database
+  Rights, without regard to how the rights are labeled or categorized.
+  For purposes of this Public License, the rights specified in
+  Section 2(b)(1)-(2) are not considered Copyright and Related Rights.
+
+  e. Effective Technological Measures means those measures that, in the
+  absence of proper authority, may not be circumvented under laws
+  fulfilling obligations under Article 11 of the WIPO Copyright Treaty
+  adopted on December 20, 1996, and/or similar international
+  agreements.
+
+  f. Exceptions and Limitations means fair use, fair dealing, and/or
+  any other exception or limitation to Copyright and Related Rights
+  that applies to your use of the Licensed Work.
+
+  g. License Elements means license features selected by the Licensor
+  and indicated in the title of this Public License.
+
+  h. Licensed Work means the original work of authorship offered
+  under the terms of this Public License by the Licensor, as
+  indicated by the copyright notice.
+
+  i. Licensee means you, the individual or entity exercising rights
+  under this Public License who has not previously violated the terms
+  of this Public License with respect to the Licensed Work, and who
+  has not received a previous copy or modification of the Licensed
+  Work from you under this Public License.
+
+  j. Licensor means the individual, individuals, entity or entities
+  who offer(s) the Licensed Work under the terms of this Public
+  License.
+
+  k. Share means to provide material to the public by any means or
+  process that requires permission under the Licensed Rights, such
+  as reproduction, public display, public performance, distribution,
+  dissemination, communication, or importation, and to make material
+  available to the public including in ways that members of the
+  public may access the material from a place and at a time
+  individually chosen by them.
+
+  l. Sui Generis Database Rights means rights other than copyright
+  resulting from Directive 96/9/EC of the European Parliament and of
+  the Council of 11 March 1996 on the legal protection of databases,
+  as amended and/or succeeded, as well as other essentially equivalent
+  rights anywhere in the world.
+
+  m. You means the individual or entity exercising rights under this
+  Public License. Your has a corresponding meaning.
+
+Section 2 -- Scope.
+
+  a. License Grant. Subject to the terms and conditions of this
+  Public License, the Licensor hereby grants You a worldwide,
+  royalty-free, non-sublicensable, non-exclusive, irrevocable license
+  to exercise the Licensed Rights in the Licensed Work to:
+
+       A. reproduce and Share the Licensed Work, including in
+       combination with other licensed material (mixed with or adapted
+       from other material) to produce an Adapted Material, and
+
+       B. reproduce, and Share Adapted Material.
+
+       For the avoidance of doubt, where You share Adapted Material
+       (including in combination with other licensed material) under
+       this Public License, You must comply with Section 3(a) to
+       Section 3(d) of this Public License.
+
+       NonCommercial means not primarily intended for or directed
+       towards commercial advantage or monetary compensation. For
+       purposes of this Public License, the exchange of the Licensed
+       Work for other material subject to Copyright and Related
+       Rights by digital file-sharing or similar means is permitted,
+       provided that no monetary compensation is payable in connection
+       with the exchange.
+
+       Share means to provide material to the public by any means or
+       process that requires permission under the Licensed Rights,
+       such as reproduction, public display, public performance,
+       distribution, dissemination, communication, or importation,
+       and to make material available to the public including in ways
+       that members of the public may access the material from a
+       place and at a time individually chosen by them.
+
+  b. Exceptions and Limitations. For the avoidance of doubt, the
+  above license grant is subject to and limited by the limitations on
+  the scope of permissions granted by Section 2(a) and by the
+  Exceptions and Limitations, including Section 2(b)(1)-(2). Where
+  the Licensed Work includes material subject to Database Rights
+  (such as a database), and the Licensor explicitly permits You to
+  exercise the Licensed Rights over the Database Rights, You may
+  exercise those rights only as permitted by this Public License.
+
+  c. The above rights include the right to make such modifications as
+  are technically necessary to exercise the Licensed Rights in other
+  media and formats, and to make technical modifications necessary
+  to circumvent Effective Technological Measures. This Public
+  License explicitly affirms Your unlimited permission to make
+  technical modifications necessary to circumvent Effective
+  Technological Measures. However, You shall not Share Adapted
+  Material in ways that subject the Adapted Material to Effective
+  Technological Measures that restrict exercise of the rights granted
+  under this Public License by recipients of the Adapted Material.
+
+  d. Moral rights, such as the right of attribution, are not
+  waived. Section 3(b) provides the attribution provisions for
+  attribution.
+
+  e. Conditions. Sections 3(a) to 3(d) impose conditions only on
+  Your exercise of the Licensed Rights. Section 3(b) provides
+  attribution requirements for Your exercise of the Licensed Rights
+  to the extent required by law.
+
+Section 3 -- Attribution and ShareAlike.
+
+  a. If You Share the Licensed Work (including in combination with
+  other licensed material) only under the terms of this Public
+  License, You must:
+
+       A. retain the following if it is supplied by the Licensor
+       with the Licensed Work:
+
+            i. identification of the creator(s) of the Licensed Work
+            and any attribution parties in the manner specified by
+            the Licensor;
+
+            ii. a copyright notice;
+
+            iii. a notice that refers to this Public License with a
+            link to the full text;
+
+            iv. a notice that refers to the disclaimer of
+            warranties;
+
+            v. a URI or hyperlink to the Licensed Work to the extent
+            reasonably practicable;
+
+       B. indicate if You modified the Licensed Work and retain an
+       indication of any previous modifications; and
+
+       C. indicate the Licensed Work is licensed under this Public
+       License, and include the text of, or the URI or hyperlink to,
+       this Public License.
+
+       You may satisfy the conditions in Section 3(a)(A)(i)-(v) in
+       any reasonable manner based on the medium, means, and context
+       in which You Share the Licensed Work. For example, it may be
+       reasonable to satisfy the conditions through a digital rights
+       management scheme ("DRM") or other technological measures.
+
+  b. You may satisfy the conditions in Section 3(a)(A)(i)-(v) in any
+  reasonable manner based on the medium, means, and context
+  in which You Share the Licensed Work. For example, it may be
+  reasonable to satisfy the conditions through a digital rights
+  management scheme ("DRM") or other technological measures, provided
+  that You do not impose any further restrictions on the exercise of
+  the rights granted under this Public License.
+
+  c. If You Share Adapted Material You must:
+
+       A. indicate that the material is licensed under this Public
+       License by including a copy of this Public License or the
+       Applicable License Notice for the Adapted Material, and
+
+       B. indicate the changes You made to the Licensed Work, and
+
+       C. indicate that the Adapted Material is licensed under this
+       Public License, and include the text of, or the URI or
+       hyperlink to, this Public License.
+
+       You may satisfy the conditions in Section 3(c)(A)-(C) in any
+       reasonable manner based on the medium, means, and context
+       in which You Share Adapted Material.
+
+  d. If You Share Adapted Material You must:
+
+       A. license the Adapted Material under the terms of this Public
+       License or a BY-SA Compatible License, and
+
+       B. indicate the changes You made to the Licensed Work, and
+
+       C. indicate that the Adapted Material is licensed under this
+       Public License or a BY-SA Compatible License, and
+
+       D. include the text of, or the URI or hyperlink to, the
+       license under which the Adapted Material is licensed.
+
+       If You Share Adapted Material, You must license the Adapted
+       Material under this Public License or a BY-SA Compatible
+       License. You may not impose any additional restrictions on
+       the exercise of the rights granted under this Public License.
+
+Section 4 -- Sui Generis Database Rights.
+
+  Where the Licensed Work includes material subject to Sui Generis
+  Database Rights, You may exercise the Licensed Rights in Section
+  2(a)(A) only as reasonably necessary to exercise the Licensed
+  Rights in the Sui Generis Database Rights to the extent permitted
+  by law.
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+  a. Unless otherwise mutually agreed by the parties in writing,
+  the Licensor offers the Licensed Work as-is and as-available,
+  without any warranty or condition of any kind, either express or
+  implied, including, but not limited to, any warranties or
+  conditions of title, non-infringement, merchantability, or
+  fitness for a particular purpose. You are solely responsible for
+  determining the appropriateness of using or redistributing the
+  Licensed Work and assume any risks associated with Your exercise
+  of permissions under this Public License.
+
+  b. To the fullest extent permitted by applicable law, in no
+  event and under no legal theory, whether in tort (including
+  negligence), contract, or otherwise, unless required by applicable
+  law (such as deliberate and grossly negligent acts), shall the
+  Licensor be liable to You for damages, including any direct,
+  indirect, special, incidental, or consequential damages of any
+  character arising as a result of this Public License or the use of
+  the Licensed Work (including but not limited to damages for loss of
+  goodwill, work stoppage, computer failure or malfunction, or any
+  and all other commercial damages or losses), even if such Licensor
+  shall have been informed of the possibility of such damages.
+
+  c. The disclaimer of warranties and limitation of liability
+  provided above shall be interpreted in a manner that, to the extent
+  possible, reflects the intention of the parties as expressed in the
+  license. The above limitations apply only to the extent permitted
+  by applicable law.
+
+Section 6 -- Termination.
+
+  a. This Public License applies to the work of authorship made
+  available under this Public License, as indicated by the copyright
+  notice. This Public License does not apply to any use that is not
+  authorized by this Public License. Any use not authorized by this
+  Public License is void and will automatically terminate Your
+  rights under this Public License.
+
+  b. Subject to the above terms and conditions, the license granted
+  here is perpetual (for the duration of the applicable copyright
+  rights). However, if You fail to comply with this Public License,
+  then Your rights under this Public License terminate automatically.
+  Where Your rights under this Public License have terminated, all
+  rights granted to You under this Public License will terminate
+  automatically, including without limitation the right to use,
+  reproduce, and Share the Licensed Work. Sections 1 through 5 shall
+  survive termination.
+
+Section 7 -- Other Terms and Conditions.
+
+  a. The Licensor shall not be bound by any additional or different
+  terms or conditions communicated by You unless expressly agreed.
+
+  b. Any arrangements, understandings, or agreements regarding the
+  Licensed Work that are not stated in this Public License are not
+  binding on the Licensor.
+
+Section 8 -- Interpretation.
+
+  a. This Public License is a license agreement, not a contract,
+  and does not create an employer-employee, principal-agent,
+  partnership, or joint venture relationship.
+
+  b. For the avoidance of doubt, no modification of this Public
+  License is permitted.
+
+  c. The terms "reproduction," "distribution," "communication to
+  the public," and "making available" are used in accordance with
+  applicable law.
+
+=======================================================================
+
+Attribution Notice
+
+Licensed under CC BY-NC-SA 4.0 by:
+
+  ziyang89 <ziyang89@foxmail.com>
+  Project page: https://github.com/ziyang89/dupchecker
+
+If you redistribute or share this work (in original or modified form),
+you must:
+  - credit ziyang89 as the original author, and
+  - include a link to this license: https://creativecommons.org/licenses/by-nc-sa/4.0/
+  - indicate if changes were made, and
+  - license derivatives under the same CC BY-NC-SA 4.0 terms.
+
+Commercial use of this work is prohibited without explicit permission
+from the copyright holder.
