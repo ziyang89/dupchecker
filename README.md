@@ -137,4 +137,4 @@ python -m unittest test_dupcore
 
 赞赏完全自愿，与软件功能、更新和任何服务无关；不赞赏也不影响正常使用。
 
-![赞赏码](sponsor.png)
+<img src="sponsor.png" width="180" alt="赞赏码">
