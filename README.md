@@ -116,14 +116,6 @@ python -m unittest test_dupcore
 | `dist_gui/重复文件检查器.exe` | 打包好的单文件可执行程序 |
 | `verify_icon.py` | 启动打包好的 exe，检查标题栏 / 任务栏图标 |
 
-## 赞助支持
-
-这个项目是业余时间写的。如果它帮你省下了时间，欢迎打赏支持一下（金额随意）：
-
-![赞赏码](sponsor.png)
-
-> 不打赏也完全没问题，用得好就是最大的支持。
-
 ## 许可证
 
 本项目采用 **CC BY-SA 4.0**（署名 - 相同方式共享 4.0 国际许可协议）。
@@ -136,3 +128,13 @@ python -m unittest test_dupcore
 本项目**允许商业使用**（包括商业产品内嵌、售卖分发等），但须遵守上述署名与相同方式共享条件。
 
 完整协议文本见 [LICENSE](LICENSE) 文件：[https://creativecommons.org/licenses/by-sa/4.0/](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## 支持作者
+
+---
+
+重复文件检查器由个人利用业余时间维护，完全免费、开源，不设会员、不卖功能、没有广告。如果它帮你省下了时间，欢迎微信扫码赞赏支持作者。
+
+赞赏完全自愿，与软件功能、更新和任何服务无关；不赞赏也不影响正常使用。
+
+![赞赏码](sponsor.png)
