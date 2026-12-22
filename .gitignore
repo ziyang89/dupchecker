@@ -12,6 +12,9 @@ dist/
 # 截图 / 调试
 .shots/
 
+# 编辑器 / 画布工具生成的元数据，与项目无关
+*.miora
+
 # 已被 重复文件检查器.spec + appicon.ico 取代的旧资源
 DupChecker.spec
 icon.ico

@@ -115,6 +115,7 @@ python -m unittest test_dupcore
 | `重复文件检查器.spec` | PyInstaller 打包配置 |
 | `dist_gui/重复文件检查器.exe` | 打包好的单文件可执行程序 |
 | `verify_icon.py` | 启动打包好的 exe，检查标题栏 / 任务栏图标 |
+| `HANDOFF.md` | 交接文档：架构、算法要点、踩坑记录、发版流程（给维护者看） |
 
 ## 许可证
 
