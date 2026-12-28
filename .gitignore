@@ -1,25 +1,18 @@
-# Python
+# Rust
+target/
+core/target/
+src-tauri/target/
+src-tauri/gen/
+
+# 旧版 Python（legacy-python/ 里保留源码，但忽略缓存与打包中间产物）
 __pycache__/
 *.pyc
-
-# PyInstaller 构建中间产物
-build/
-build_gui/
-
-# 旧版 Web 版产物（仅作备份，不发布）
-dist/
+legacy-python/build/
+legacy-python/build_gui/
+legacy-python/dist_gui/
 
 # 截图 / 调试
 .shots/
 
 # 编辑器 / 画布工具生成的元数据，与项目无关
 *.miora
-
-# 已被 重复文件检查器.spec + appicon.ico 取代的旧资源
-DupChecker.spec
-icon.ico
-icon_56.ico
-icon_96.ico
-
-# WorkBuddy 项目记忆（不发布）
-.workbuddy/

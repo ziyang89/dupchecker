@@ -1,12 +1,13 @@
 # 重复文件检查器 (DupChecker)
 
-一个**纯本地、零依赖**的 Windows 重复文件查找工具。双击即用，不需要安装 Python，也不需要联网。
+一个**纯本地、不联网**的 Windows 重复文件查找工具。核心用 **Rust** 编写，界面是 **Arke 风格**（亚克力窗口透出桌面壁纸的磨砂感 + 中性纸面 + 橙色主色）的桌面窗口（Tauri 2 + 原生 HTML/CSS/JS），双击即用。
 
 [![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-lightgrey.svg?logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Release](https://img.shields.io/github/v/release/ziyang89/dupchecker.svg)](https://github.com/ziyang89/dupchecker/releases)
 [![Stars](https://img.shields.io/github/stars/ziyang89/dupchecker.svg)](https://github.com/ziyang89/dupchecker/stargazers)
 [![Forks](https://img.shields.io/github/forks/ziyang89/dupchecker.svg)](https://github.com/ziyang89/dupchecker/forks)
-[![Language](https://img.shields.io/badge/language-Python-blue.svg)](https://github.com/ziyang89/dupchecker)
+[![Language](https://img.shields.io/badge/core-Rust-orange.svg)](https://github.com/ziyang89/dupchecker)
+[![UI](https://img.shields.io/badge/UI-Tauri%202%20%2B%20WebView2-blueviolet.svg)](https://github.com/ziyang89/dupchecker)
 
 ![浅色主题](screenshot-light.png)
 
@@ -18,35 +19,47 @@
   - **内容相同**：SHA-256 完全一致，逐字节确认过，删掉多余的副本不会丢数据。
   - **名称相似**：`photo.jpg` 与 `photo (1).jpg`、`方案.docx` 与 `方案_v2.docx` 这类名字相近的文件。只是「长得像」，内容不一定相同，所以**默认不勾选**，需要你自己确认。
 - **不误判连号文件**：`IMG_0001.jpg … IMG_0500.jpg`、`track-01.mp3 …`、按日期编号的日志这类有规律的连号，不会被当成「名称相似」。
-- **快**：只对「大小相同」的文件算哈希；先各读开头 64 KB 粗筛，开头一样的才整份读完。
-- **原生桌面界面**（tkinter），仿 Windows 11 的观感，**跟随系统深色 / 浅色模式**，高 DPI 下不模糊。不依赖任何第三方库。
+- **快**：Rust 核心；只对「大小相同」的文件算哈希，先各读开头 64 KB 粗筛，开头一样的才整份读完。
+- **Arke 风格界面**（配色与设计语言致敬开源项目 [Koimsurai/Arke](https://github.com/Koimsurai/Arke)）：亚克力窗口 + 中性纸面 + 橙色信号色，发丝线分隔、圆角浮层、橙色浅底选中行，不使用渐变；**跟随系统深色 / 浅色模式**（也可手动切换），自定义标题栏，高 DPI 下不模糊。系统不支持亚克力时自动退回纯色纸面。
 - **预览**：选中文件能直接看到图片缩略图（取自 Windows 资源管理器）、类型、修改时间、位置和哈希。
 - **安全删除**：默认移入回收站，可恢复；「永久删除」需要两次确认，并且每次启动都回到关闭状态。
 - **有依据的建议**：每组默认保留最早修改的那一个，其余预选；也可以改成保留最新的、文件名最短的或路径最短的。
+- **完整键盘操作**：`F5` 重扫、`Esc` 停止、方向键 + 空格勾选、回车打开、右键菜单。
 
-## 和旧版本不一样的地方
+## 和旧版本不一样的地方（v2.3）
 
-- 连号文件（`IMG_0001…`、`track-01…`）不再被误判成重复。
-- 「名称相似」的文件默认**不勾选**，只有内容完全相同的才预选。
-- 默认包含子文件夹，默认跳过隐藏和系统文件。
-- 「位置」一列显示相对于所检查文件夹的路径，不再是一长串完整路径。
-- 记住上次的窗口位置和各项设置（「永久删除」除外）。
+- **核心改用 Rust 重写**（`core/`，独立 crate，不依赖界面，可单独使用）：判重规则与原 Python 版逐条一致，原来的回归用例全部移植并保留（45 个）。
+- **界面全新重做**：从 tkinter 换成 Tauri 2 的 WebView2 界面；v2.3 对照真机 Arke 调整成「左侧栏（判重方式 / 高级选项）+ 主面板（路径栏 / 结果 / 底部状态条）」布局，中性纸面 + 少量橙色点缀（浅色 `#c2410c` / 深色 `#fb923c`），文件行带彩色类型图标，亚克力窗口透出桌面壁纸的轻微磨砂感；没有渐变，所有原有功能（筛选、搜索、详情预览、右键菜单、删除确认、设置记忆……）都保留。
+- 旧版 Python + tkinter 实现完整保留在 [`legacy-python/`](legacy-python/) 目录，方便对照。
+- 设置文件仍是 `%LOCALAPPDATA%\DupChecker\settings.json`，旧版设置直接沿用。
 
 ## 下载与使用
 
 ### 方式一：直接下载 exe
 
-到 [Releases](https://github.com/ziyang89/dupchecker/releases/latest) 下载 `DupChecker.exe`，双击即可运行。
+到 [Releases](https://github.com/ziyang89/dupchecker/releases/latest) 下载 `DupChecker.exe`，双击即可运行；仓库里的 [`dist/DupChecker.exe`](dist/DupChecker.exe) 也是最新构建，不进 Release 也能直接下。
 
-> 单文件、无需安装。首次启动因自解压会稍慢几秒。
+> 单文件、无需安装（约 4.8 MB）。需要系统自带的 WebView2 运行时（Windows 11 默认已有；Windows 10 一般也随 Edge 装好了）。
 
-### 方式二：源码运行
+### 方式二：源码运行 / 构建
 
-需要带 tkinter 的 Python（Windows 上官方安装包自带）：
+需要 Rust 工具链（Windows 上推荐 MSVC 目标）和 WebView2：
 
 ```bash
-python dupchecker_gui.py
+cd core && cargo test              # 跑核心回归测试
+cd ../src-tauri && cargo run       # 直接启动（前端是纯静态文件，不需要 npm）
 ```
+
+打包发布版 exe（单文件，产物在 `src-tauri/target/release/dupchecker.exe`，可改名为 `DupChecker.exe`）：
+
+```bash
+cd src-tauri
+cargo build --release
+```
+
+> 也可以用 `cargo install tauri-cli` 后执行 `cargo tauri build` 生成安装包。
+> 如果项目放在含中文的路径下且使用 GNU 工具链（`x86_64-pc-windows-gnu`），`windres` 可能打不开图标文件——把源码放到纯英文路径构建即可，或改用 MSVC 工具链。
+> 用 GNU 工具链构建时，`src-tauri/shim/` 里的转发壳会把 WebView2Loader 一起编进 exe（首次运行时释放到 `%LOCALAPPDATA%\DupChecker\`），所以产物仍然是单文件；MSVC 工具链则直接静态链接，不需要这个壳。
 
 ## 使用说明
 
@@ -59,8 +72,8 @@ python dupchecker_gui.py
 | 操作 | 说明 |
 | --- | --- |
 | `F5` / 路径框里按回车 | 重新扫描 |
-| `Esc` / 「停止扫描」 | 停止扫描 |
-| 方向键 + `空格` | 勾选 / 取消勾选当前行 |
+| `Esc` / 「停止扫描」 | 停止扫描（或关闭弹窗 / 菜单） |
+| 方向键 + `空格` | 选中行并勾选 / 取消勾选 |
 | 回车 / 双击文件 | 用默认程序打开 |
 | 双击组标题 | 折叠 / 展开 |
 | 右键 | 打开、在资源管理器中显示、复制路径、勾选 / 取消勾选 |
@@ -72,50 +85,43 @@ python dupchecker_gui.py
 - **忽略小于**：跳过太小的文件，下次扫描生效。
 - **保留**：改变「每组保留哪一个」的建议。没被手动改动过的组会跟着变，你动过的组保持原样。
 - **跳过隐藏和系统文件**：默认开启，`desktop.ini`、`Thumbs.db` 这类不参与比对。
-- **主题**：跟随系统 / 浅色 / 深色。
+- **主题**：跟随系统 / 浅色 / 深色（标题栏右上角的小太阳 / 月亮也能一键切换）。
 
 设置保存在 `%LOCALAPPDATA%\DupChecker\settings.json`。程序出错时的详细信息写在同一个目录的 `%LOCALAPPDATA%\DupChecker\error.log`。
 
-## 打包为独立 exe
-
-```bash
-pip install pyinstaller
-python build_icon.py                       # 重新生成 appicon.ico（可选，需要 pip install pillow）
-pyinstaller --noconfirm --distpath dist_gui --workpath build_gui 重复文件检查器.spec
-python verify_icon.py                      # 启动 exe，检查窗口图标
-```
-
-产物位于 `dist_gui/重复文件检查器.exe`。
-
 ## 测试
 
-`test_dupcore.py` 只用标准库，不需要 pytest：
-
 ```bash
-python -m unittest test_dupcore
+cd core
+cargo test
 ```
 
-回收站相关的测试默认跳过（它会真的往回收站里放文件），需要时设置环境变量 `DUPCHECKER_TEST_TRASH=1` 再运行。
+`core/tests/parity.rs` 逐条移植了旧版 `test_dupcore.py` 的回归用例（归一化、哈希组、名称组、系统文件、进度与取消、删除），共 45 个（另加 3 个单元测试）；回收站相关的测试默认跳过（会真的往回收站放文件），需要时设置环境变量 `DUPCHECKER_TEST_TRASH=1` 再运行。
 
 ## 文件结构
 
-| 文件 | 说明 |
+| 路径 | 说明 |
 | --- | --- |
-| `dupchecker_gui.py` | 程序入口 |
-| `dupcore.py` | 核心逻辑（扫描 / 判重 / 删除），不依赖界面，可以单独使用 |
-| `dupui/__init__.py` | `dupui` 包的初始化文件 |
-| `dupui/app.py` | 主窗口：布局、扫描和删除的流程、与用户的交互 |
-| `dupui/theme.py` | 配色（浅色 / 深色）、字体和 ttk 样式 |
-| `dupui/art.py` | 用代码画出界面用的小图（勾选框、开关、圆角等），输出 PNG |
-| `dupui/widgets.py` | 自己拼的控件：圆角卡片、圆角输入框、进度条、滑块、细滚动条 |
-| `dupui/preview.py` | 向 Windows 资源管理器要文件缩略图（后台线程） |
-| `test_dupcore.py` | 核心逻辑的回归测试 |
-| `build_icon.py` | 生成「双文档 + 放大镜」多尺寸图标 |
-| `appicon.ico` / `appicon_master.png` | 软件图标 |
-| `重复文件检查器.spec` | PyInstaller 打包配置 |
-| `dist_gui/重复文件检查器.exe` | 打包好的单文件可执行程序 |
-| `verify_icon.py` | 启动打包好的 exe，检查标题栏 / 任务栏图标 |
-| `HANDOFF.md` | 交接文档：架构、算法要点、踩坑记录、发版流程（给维护者看） |
+| `core/` | **Rust 核心**（`dupchecker-core` crate）：扫描 / 判重 / 删除，不依赖界面，可单独使用 |
+| `core/src/scan.rs` | 遍历文件夹、哈希粗筛 + 精读、文件名聚簇、进度与取消 |
+| `core/src/name.rs` | 文件名归一化（副本 / 版本标记）与连号模板 |
+| `core/src/similarity.rs` | 文件名相似度（与 Python `difflib.SequenceMatcher.ratio` 一致） |
+| `core/src/delete.rs` | 送回收站（`SHFileOperationW`）与永久删除 |
+| `core/tests/parity.rs` | 核心回归测试（45 个用例） |
+| `src-tauri/` | Tauri 2 外壳：命令、事件、窗口、缩略图、设置读写 |
+| `src-tauri/src/main.rs` | 暴露给前端的命令（校验 / 扫描 / 取消 / 删除 / 选文件夹 / 缩略图 / 窗口…） |
+| `src-tauri/src/thumbnail.rs` | 向资源管理器要缩略图（`IShellItemImageFactory`）→ PNG |
+| `src-tauri/src/winutil.rs` | 圆角窗口、系统亚克力背景、窗口位置、打开 / 定位文件、剪贴板、注册表类型名 |
+| `src-tauri/src/settings.rs` | 设置的读写与校验（兼容旧版格式） |
+| `src-tauri/shim/webview2_loader_shim.c` | GNU 工具链下的 WebView2Loader 静态转发壳（把 DLL 编进 exe，首次运行释放到 `%LOCALAPPDATA%\DupChecker\`），保证单文件 |
+| `src/` | **界面**：纯静态 HTML / CSS / JS，不需要 npm 或打包步骤 |
+| `src/index.html` | 页面结构（左侧栏 + 主面板）+ 内联 SVG 图标（含文件类型图标） |
+| `src/styles.css` | Arke 风格主题（浅色 / 深色两套 CSS 变量：半透明纸面、发丝线、橙色信号色、文件类型配色、圆角浮层；无渐变） |
+| `src/app.js` | 状态与交互逻辑（扫描、勾选、筛选、搜索、详情、删除确认…） |
+| `screenshot-light.png` / `screenshot-dark.png` | README 用的界面截图 |
+| `legacy-python/` | 旧版 v1.2 的 Python + tkinter 实现（留作对照） |
+| `HANDOFF.md` | 交接文档：架构、算法要点、踩坑记录、发版流程 |
+| `LICENSE` | CC BY-SA 4.0 全文 + 署名区 |
 
 ## 许可证
 

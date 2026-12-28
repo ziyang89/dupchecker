@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>重复文件检查器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 图标：全部内联 SVG，不依赖任何外部字体或网络 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a.6.6 0 0 0 .9.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.9.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><rect x="5.5" y="8.5" width="10" height="10" rx="2"/><path d="M8.5 8.5V7a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 18.5 7v7a1.5 1.5 0 0 1-1.5 1.5h-1.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M9.5 6H6.8A2.3 2.3 0 0 0 4.5 8.3v8.9A2.3 2.3 0 0 0 6.8 19.5h8.9a2.3 2.3 0 0 0 2.3-2.3V14.5"/></symbol>
+    <symbol id="i-reveal" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M12 16.5v-5.2M9.8 13.3 12 11.2l2.2 2.1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.7A2.2 2.2 0 0 0 13.3 4.5H6.7A2.2 2.2 0 0 0 4.5 6.7v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.7v.3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.3a1.3 1.3 0 0 1 1.3-1.3h2.4a1.3 1.3 0 0 1 1.3 1.3V7M6.5 7l.9 11.2a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v3.6h-3.6"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="m7 9 5-4.5L17 9M7 15l5 4.5L17 15"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4"/></symbol>
+    <symbol id="i-docs" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4M8.5 12.5h7M8.5 16h5"/></symbol>
+    <!-- 侧栏分组图标 -->
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-approx" viewBox="0 0 24 24"><path d="M4 9.5c2-2 4-2 6 0s4 2 6 0 3.2-1.7 4-1.2M4 15c2-2 4-2 6 0s4 2 6 0 3.2-1.7 4-1.2"/></symbol>
+    <!-- 文件类型图标 -->
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.8" cy="9.8" r="1.6"/><path d="m4.5 17 4.6-4.4 3.4 3.1 2.8-2.5 4.2 3.8"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 9.5h16M4 14.5h16M9.5 4.5v15"/></symbol>
+    <symbol id="i-slide" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M12 16.5V20M8.5 20h7"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 17.5V6l9-2v11.5"/><circle cx="6.8" cy="17.5" r="2.3"/><circle cx="15.8" cy="15.5" r="2.3"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M10.5 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M12 4.5v2.6M12 9.4v2.6M12 14.3v2.4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <!-- 自定义标题栏 -->
+    <header class="titlebar" id="titlebar" data-tauri-drag-region>
+      <div class="titlebar-brand" data-tauri-drag-region>
+        <span class="brand-logo"><svg class="ico"><use href="#i-docs"/></svg></span>
+        <span class="brand-name" data-tauri-drag-region>重复文件检查器</span>
+        <span class="brand-tag">v2.3</span>
+      </div>
+      <div class="titlebar-actions">
+        <button class="tb-btn" id="btn-theme-quick" title="切换浅色 / 深色">
+          <svg class="ico"><use id="theme-quick-ico" href="#i-moon"/></svg>
+        </button>
+        <span class="tb-divider"></span>
+        <button class="tb-btn" id="btn-win-min" title="最小化"><svg class="ico"><use href="#i-min"/></svg></button>
+        <button class="tb-btn" id="btn-win-max" title="最大化"><svg class="ico"><use id="win-max-ico" href="#i-max"/></svg></button>
+        <button class="tb-btn tb-close" id="btn-win-close" title="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <!-- 左侧栏：判重方式与选项（像 Arke 的侧栏那样直接铺在窗口纸面上） -->
+      <aside class="sidebar">
+        <div class="side-group">
+          <div class="side-title">
+            <svg class="ico"><use href="#i-filter"/></svg><span>判重方式</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="opt-recursive">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-label">包含子文件夹</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="opt-hash">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-label">内容相同</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="opt-name">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-label">文件名相似</span>
+          </label>
+          <div class="slider-group" id="threshold-group">
+            <span class="slider-label">相似度</span>
+            <div class="slider">
+              <span class="slider-rail"><span class="slider-fill" id="threshold-fill"></span></span>
+              <input type="range" id="opt-threshold" min="50" max="95" step="1" value="80"
+                     aria-label="文件名相似度阈值">
+            </div>
+            <span class="slider-value" id="threshold-value">80%</span>
+          </div>
+        </div>
+
+        <div class="side-group">
+          <button class="side-title side-toggle" id="btn-advanced">
+            <svg class="ico"><use href="#i-sliders"/></svg>
+            <span id="advanced-label">高级选项</span>
+            <svg class="ico chev"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="advanced-row" id="advanced-row" hidden>
+            <button class="pill-select side-select" id="btn-min-size">
+              <span class="pill-select-label">忽略小于</span>
+              <span class="side-val" id="min-size-value">不限</span>
+              <svg class="ico chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="pill-select side-select" id="btn-keep">
+              <span class="pill-select-label">保留</span>
+              <span class="side-val" id="keep-value">最早修改的</span>
+              <svg class="ico chev"><use href="#i-chevron"/></svg>
+            </button>
+            <label class="switch">
+              <input type="checkbox" id="opt-skip-system">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">跳过隐藏和系统文件</span>
+            </label>
+            <button class="pill-select side-select" id="btn-theme">
+              <span class="pill-select-label">主题</span>
+              <span class="side-val" id="theme-value">跟随系统</span>
+              <svg class="ico chev"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧主面板：路径栏 + 内容区 + 底部状态 / 操作条 -->
+      <main class="main-panel glass card">
+        <div class="path-row">
+          <div class="path-field" id="path-field">
+            <svg class="ico field-ico"><use href="#i-folder"/></svg>
+            <input id="path-input" type="text" spellcheck="false" autocomplete="off"
+                   placeholder="输入或选择要检查的文件夹">
+            <button class="field-clear" id="path-clear" title="清空" hidden>
+              <svg class="ico"><use href="#i-close"/></svg>
+            </button>
+          </div>
+          <button class="btn ghost" id="btn-browse">浏览…</button>
+          <button class="btn accent btn-scan" id="btn-scan">
+            <svg class="ico"><use id="scan-ico" href="#i-play"/></svg>
+            <span id="scan-label">开始扫描</span>
+          </button>
+        </div>
+
+        <section class="stage" id="stage">
+          <div class="pane pane-idle" id="pane-idle">
+            <div class="hero">
+              <div class="hero-logo"><svg class="ico"><use href="#i-docs"/></svg></div>
+              <h1 class="hero-title">选择一个文件夹，开始查找重复文件</h1>
+              <p class="hero-desc">逐字节比对文件内容，或按文件名相似度找出可能的副本。<br>
+                确认之后才会删除，默认移入回收站。</p>
+              <button class="btn accent btn-lg" id="btn-idle-pick">
+                <svg class="ico"><use href="#i-folder"/></svg><span>选择文件夹</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pane pane-scan" id="pane-scan" hidden>
+            <div class="scan-box">
+              <div class="scan-head">
+                <div class="scan-stage">
+                  <span class="scan-spinner" id="scan-spinner"></span>
+                  <span id="scan-title">准备中</span>
+                </div>
+                <div class="scan-percent" id="scan-percent">0%</div>
+              </div>
+              <div class="progress" id="scan-progress"><div class="progress-fill" id="scan-fill"></div></div>
+              <div class="scan-line1" id="scan-line1"></div>
+              <div class="scan-line2" id="scan-line2"></div>
+              <button class="btn ghost" id="btn-cancel-scan">
+                <svg class="ico"><use href="#i-stop"/></svg><span>取消扫描</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pane pane-notice" id="pane-notice" hidden>
+            <div class="notice-box">
+              <div class="notice-halo" id="notice-halo">
+                <svg class="ico notice-ico"><use id="notice-ico" href="#i-ok"/></svg>
+              </div>
+              <h2 class="notice-title" id="notice-title"></h2>
+              <div class="notice-lines" id="notice-lines"></div>
+              <button class="btn ghost" id="btn-rescan">
+                <svg class="ico"><use href="#i-refresh"/></svg><span>重新扫描</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pane pane-results" id="pane-results" hidden>
+            <div class="results-head">
+              <div class="stats">
+                <span class="stats-label">发现</span>
+                <span class="stats-num" id="stat-groups">0</span>
+                <span class="stats-label">组重复</span>
+                <span class="stats-dot">·</span>
+                <span class="stats-label" id="stat-waste-label">可释放</span>
+                <span class="stats-waste" id="stat-waste">0 B</span>
+              </div>
+              <button class="btn subtle small" id="btn-detail-toggle">
+                <svg class="ico"><use href="#i-panel"/></svg>
+                <span id="detail-toggle-label">隐藏详情</span>
+              </button>
+            </div>
+
+            <div class="results-tools">
+              <div class="filter-pills" id="filter-pills">
+                <button class="pill active" data-filter="all">全部 <span class="pill-count" data-count="all">0</span></button>
+                <button class="pill" data-filter="hash">内容相同 <span class="pill-count" data-count="hash">0</span></button>
+                <button class="pill" data-filter="name">名称相似 <span class="pill-count" data-count="name">0</span></button>
+              </div>
+              <div class="tools-right">
+                <button class="btn subtle small" id="btn-fold">
+                  <svg class="ico"><use href="#i-fold"/></svg>
+                  <span id="fold-label">全部折叠</span>
+                </button>
+                <div class="search-field">
+                  <svg class="ico"><use href="#i-search"/></svg>
+                  <input id="search-input" type="text" placeholder="搜索文件名或路径"
+                         spellcheck="false" autocomplete="off">
+                </div>
+              </div>
+            </div>
+
+            <div class="results-body" id="results-body">
+              <div class="table-area" id="table-area">
+                <div class="table-head" id="table-head">
+                  <span class="col-name">名称</span>
+                  <span class="col-size">大小</span>
+                  <span class="col-mtime">修改时间</span>
+                  <span class="col-folder">位置</span>
+                </div>
+                <div class="table-scroll" id="table-scroll" tabindex="0">
+                  <div class="tree" id="tree" role="tree" aria-label="重复文件分组"></div>
+                  <div class="no-match" id="no-match" hidden>没有匹配的文件</div>
+                </div>
+              </div>
+              <aside class="detail-panel" id="detail-panel" hidden></aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- 底部状态 / 操作条（像 Arke 的状态栏一样收在主面板里） -->
+        <footer class="actionbar">
+          <div class="action-info">
+            <div class="summary" id="summary">还没有勾选任何文件</div>
+            <div class="status-line" id="status-line"></div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn subtle small" id="btn-suggest" disabled>按建议勾选</button>
+            <button class="btn subtle small" id="btn-invert" disabled>反选</button>
+            <button class="btn subtle small" id="btn-clear" disabled>清空勾选</button>
+            <label class="switch danger">
+              <input type="checkbox" id="opt-permanent">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">永久删除</span>
+            </label>
+            <button class="btn accent btn-delete" id="btn-delete" disabled>
+              <svg class="ico"><use href="#i-trash"/></svg>
+              <span id="delete-label">移入回收站</span>
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- 弹窗、右键菜单、轻提示的挂载点 -->
+  <div id="modal-root"></div>
+  <div class="context-menu glass" id="context-menu" hidden role="menu"></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
